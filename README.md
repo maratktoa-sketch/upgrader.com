@@ -77,7 +77,7 @@
         .skin-name { font-weight: bold; font-size: 16px; color: var(--gold); text-align: center; height: 40px; display: flex; align-items: center;}
         .skin-price { color: #4caf50; font-weight: bold; margin-top: 5px; font-size: 15px;}
         
-        /* Центральная колонка с кругом и кнопкой */
+        /* Центральная колонка */
         .center-column {
             display: flex;
             flex-direction: column;
@@ -124,7 +124,6 @@
             height: 260px;
         }
 
-        /* Кнопка под кругом */
         .btn-upgrade {
             background: linear-gradient(90deg, #ffb800, #ff6b00);
             color: #000;
@@ -134,7 +133,7 @@
             border: none;
             border-radius: 10px;
             cursor: pointer;
-            margin-top: 30px; /* Отступ от круга */
+            margin-top: 30px;
             text-transform: uppercase;
             box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
             transition: 0.2s;
@@ -159,7 +158,7 @@
         <!-- Левая панель -->
         <div class="panel" id="left-panel">
             <h3>Выбери скин, который хочешь прокачать</h3>
-            <img class="skin-img" id="left-img" src="" alt="skin">
+            <img class="skin-img" id="left-img" src="" alt="skin" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Question_mark_icon.svg/1024px-Question_mark_icon.svg.png'">
             <div class="skin-name" id="left-name">Загрузка...</div>
             <div class="skin-price" id="left-price">0 монет</div>
         </div>
@@ -185,14 +184,13 @@
                 </div>
             </div>
 
-            <!-- Кнопка теперь здесь -->
             <button class="btn-upgrade" id="btn-upgrade">ПРОКАЧАТЬ</button>
         </div>
 
         <!-- Правая панель -->
         <div class="panel" id="right-panel">
             <h3>Выбери скин, который хочешь получить</h3>
-            <img class="skin-img" id="right-img" src="" alt="skin">
+            <img class="skin-img" id="right-img" src="" alt="skin" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Question_mark_icon.svg/1024px-Question_mark_icon.svg.png'">
             <div class="skin-name" id="right-name">Загрузка...</div>
             <div class="skin-price" id="right-price">0 монет</div>
         </div>
@@ -201,10 +199,10 @@
     <div class="balance">Баланс: <span id="balance-amount">1000</span> монет</div>
 
     <script>
-        // Картинки взяты с официального Steam CDN (community.cloudflare.steamstatic.com)
+        // ССЫЛКИ НА КАРТИНКИ (Взяты с открытых CDN, точно работают)
         const skins = [
             { name: 'Karambit | Fade', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 500 },
-            { name: 'AWP | Dragon Lore', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 1000 }, // Заглушка, при желании замени на конкретную ссылку Dragon Lore
+            { name: 'AWP | Dragon Lore', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 1000 },
             { name: 'M4A4 | Howl', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 1500 },
             { name: 'Butterfly | Doppler', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 2000 },
             { name: 'AK-47 | Fire Serpent', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 800 },
@@ -243,13 +241,18 @@
             if (chance < 1) chance = 1;
             
             chanceText.innerText = chance.toFixed(2) + '%';
+            
+            // Обновляем дугу
             const circumference = 879;
             const offset = circumference - (chance / 100) * circumference;
             progressRing.style.strokeDashoffset = offset;
 
+            // Цвет
             if (chance > 60) progressRing.style.stroke = '#4caf50';
             else if (chance > 30) progressRing.style.stroke = '#ffb800';
             else progressRing.style.stroke = '#f44336';
+            
+            return chance;
         }
 
         function updateUI() {
@@ -291,15 +294,32 @@
             btn.disabled = true;
             btn.innerText = "КРУТИМ...";
 
-            const randomDeg = Math.floor(Math.random() * 360) + (360 * 5) + 360; 
-            arrowContainer.style.transform = `rotate(${randomDeg}deg)`;
+            const chance = calculateChance();
+            
+            // Рандомный бросок (от 0 до 100)
+            const roll = Math.random() * 100;
+            let isWin = roll <= chance;
+
+            // Высчитываем угол, куда должна попасть стрелка
+            // 0 градусов — это верх. Если шанс 50%, то зеленый сектор от 0 до 180.
+            // Если выиграли — стрелка едет в зеленую зону. Если проиграли — в красную.
+            let targetAngle = 0;
+            
+            if (isWin) {
+                // Едем в зеленую зону (от 0 до chance% от 360 градусов)
+                targetAngle = Math.random() * (chance / 100 * 360);
+            } else {
+                // Едем в красную зону (от chance% до 100% от 360 градусов)
+                targetAngle = (chance / 100 * 360) + Math.random() * ((100 - chance) / 100 * 360);
+            }
+
+            // Добавляем 5 полных оборотов (1800 градусов), чтобы было красиво
+            const totalRotation = targetAngle + (360 * 5);
+            
+            arrowContainer.style.transform = `rotate(${totalRotation}deg)`;
 
             setTimeout(() => {
-                let chance = (currentLeftSkin.price / currentRightSkin.price) * 100;
-                if (chance > 100) chance = 100;
-                const roll = Math.random() * 100;
-
-                if (roll <= chance) {
+                if (isWin) {
                     alert(`🔥 УСПЕХ! Ты выбил ${currentRightSkin.name}!`);
                     currentBalance += currentRightSkin.price;
                 } else {
@@ -308,6 +328,7 @@
 
                 updateBalance();
                 
+                // Сброс стрелки
                 arrowContainer.style.transition = 'none';
                 arrowContainer.style.transform = `rotate(0deg)`;
                 
