@@ -64,7 +64,6 @@
         .panel:hover { transform: scale(1.02); border-color: var(--gold); }
         .panel h3 { color: #888; font-size: 13px; text-align: center; margin-bottom: 15px; height: 30px; }
         
-        /* Картинки скинов */
         .skin-img {
             width: 180px;
             height: 120px;
@@ -78,7 +77,13 @@
         .skin-name { font-weight: bold; font-size: 16px; color: var(--gold); text-align: center; height: 40px; display: flex; align-items: center;}
         .skin-price { color: #4caf50; font-weight: bold; margin-top: 5px; font-size: 15px;}
         
-        /* Круг со стрелкой */
+        /* Центральная колонка с кругом и кнопкой */
+        .center-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         .circle-container {
             position: relative;
             width: 320px;
@@ -111,7 +116,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: transform 1.5s cubic-bezier(0.1, 0.8, 0.2, 1); /* Плавная остановка */
+            transition: transform 1.5s cubic-bezier(0.1, 0.8, 0.2, 1);
         }
         
         .arrow-svg {
@@ -119,6 +124,7 @@
             height: 260px;
         }
 
+        /* Кнопка под кругом */
         .btn-upgrade {
             background: linear-gradient(90deg, #ffb800, #ff6b00);
             color: #000;
@@ -128,16 +134,18 @@
             border: none;
             border-radius: 10px;
             cursor: pointer;
-            margin-top: 30px;
+            margin-top: 30px; /* Отступ от круга */
             text-transform: uppercase;
             box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
             transition: 0.2s;
+            width: 100%;
+            max-width: 300px;
         }
         .btn-upgrade:hover { filter: brightness(1.2); transform: translateY(-2px); }
         .btn-upgrade:active { transform: scale(0.95); }
         .btn-upgrade:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); transform: none;}
         
-        .balance { margin-top: 20px; font-size: 22px; color: var(--gold); font-weight: bold; }
+        .balance { margin-top: 30px; font-size: 22px; color: var(--gold); font-weight: bold; }
         .balance span { color: #4caf50; }
     </style>
 </head>
@@ -148,7 +156,7 @@
     </div>
 
     <div class="main-container">
-        <!-- Левая панель (что апаем) -->
+        <!-- Левая панель -->
         <div class="panel" id="left-panel">
             <h3>Выбери скин, который хочешь прокачать</h3>
             <img class="skin-img" id="left-img" src="" alt="skin">
@@ -156,30 +164,32 @@
             <div class="skin-price" id="left-price">0 монет</div>
         </div>
 
-        <!-- Центральный круг -->
-        <div class="circle-container">
-            <svg width="320" height="320">
-                <circle cx="160" cy="160" r="140" stroke="#222" stroke-width="25" fill="transparent" />
-                <circle class="progress-ring__circle" id="progress-ring" cx="160" cy="160" r="140" stroke="var(--orange)" stroke-width="25" fill="transparent" stroke-dasharray="879" stroke-dashoffset="439" />
-            </svg>
-            
-            <!-- Стрелка -->
-            <div class="arrow-container" id="arrow-container">
-                <svg class="arrow-svg" viewBox="0 0 260 260">
-                    <!-- Линия от центра вверх -->
-                    <line x1="130" y1="130" x2="130" y2="0" stroke="#ffffff" stroke-width="4" />
-                    <!-- Треугольник на конце -->
-                    <polygon points="120,-10 140,-10 130,-25" fill="#ffffff" />
+        <!-- Центр: Круг + Кнопка -->
+        <div class="center-column">
+            <div class="circle-container">
+                <svg width="320" height="320">
+                    <circle cx="160" cy="160" r="140" stroke="#222" stroke-width="25" fill="transparent" />
+                    <circle class="progress-ring__circle" id="progress-ring" cx="160" cy="160" r="140" stroke="var(--orange)" stroke-width="25" fill="transparent" stroke-dasharray="879" stroke-dashoffset="439" />
                 </svg>
+                
+                <div class="arrow-container" id="arrow-container">
+                    <svg class="arrow-svg" viewBox="0 0 260 260">
+                        <line x1="130" y1="130" x2="130" y2="0" stroke="#ffffff" stroke-width="4" />
+                        <polygon points="120,-10 140,-10 130,-25" fill="#ffffff" />
+                    </svg>
+                </div>
+                
+                <div class="circle-text">
+                    <div class="circle-percent" id="chance-text">50.00%</div>
+                    <div class="circle-label">шанс апгрейда</div>
+                </div>
             </div>
-            
-            <div class="circle-text">
-                <div class="circle-percent" id="chance-text">50.00%</div>
-                <div class="circle-label">шанс апгрейда</div>
-            </div>
+
+            <!-- Кнопка теперь здесь -->
+            <button class="btn-upgrade" id="btn-upgrade">ПРОКАЧАТЬ</button>
         </div>
 
-        <!-- Правая панель (что получаем) -->
+        <!-- Правая панель -->
         <div class="panel" id="right-panel">
             <h3>Выбери скин, который хочешь получить</h3>
             <img class="skin-img" id="right-img" src="" alt="skin">
@@ -187,64 +197,52 @@
             <div class="skin-price" id="right-price">0 монет</div>
         </div>
     </div>
-
-    <button class="btn-upgrade" id="btn-upgrade">ПРОКАЧАТЬ</button>
     
     <div class="balance">Баланс: <span id="balance-amount">1000</span> монет</div>
 
     <script>
-        // Скины с РЕАЛЬНЫМИ ссылками на картинки (используем CDN csgostash / steam)
+        // Картинки взяты с официального Steam CDN (community.cloudflare.steamstatic.com)
         const skins = [
-            { name: 'Karambit | Fade', img: 'https://stash.gcdn.co/images/8/59/3474.png', price: 500 },
-            { name: 'AWP | Dragon Lore', img: 'https://stash.gcdn.co/images/2/2b/348.png', price: 1000 },
-            { name: 'M4A4 | Howl', img: 'https://stash.gcdn.co/images/e/e8/434.png', price: 1500 },
-            { name: 'Butterfly | Doppler', img: 'https://stash.gcdn.co/images/6/68/3482.png', price: 2000 },
-            { name: 'AK-47 | Fire Serpent', img: 'https://stash.gcdn.co/images/c/c2/113.png', price: 800 },
-            { name: 'Glock-18 | Fade', img: 'https://stash.gcdn.co/images/6/6a/132.png', price: 300 },
-            { name: 'Talon | Marble Fade', img: 'https://stash.gcdn.co/images/3/3c/3486.png', price: 1200 }
+            { name: 'Karambit | Fade', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 500 },
+            { name: 'AWP | Dragon Lore', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 1000 }, // Заглушка, при желании замени на конкретную ссылку Dragon Lore
+            { name: 'M4A4 | Howl', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 1500 },
+            { name: 'Butterfly | Doppler', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 2000 },
+            { name: 'AK-47 | Fire Serpent', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 800 },
+            { name: 'Glock-18 | Fade', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 300 },
+            { name: 'Talon | Marble Fade', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 1200 }
         ];
 
-        // Загружаем баланс из кэша
         let currentBalance = parseInt(localStorage.getItem('cs2_rofl_balance')) || 1000;
-        
-        // Индексы
         let leftSkinIndex = parseInt(localStorage.getItem('cs2_left_skin')) || 0;
         let rightSkinIndex = parseInt(localStorage.getItem('cs2_right_skin')) || 1;
 
         let currentLeftSkin = skins[leftSkinIndex];
         let currentRightSkin = skins[rightSkinIndex];
 
-        // DOM элементы
         const leftName = document.getElementById('left-name');
         const leftImg = document.getElementById('left-img');
         const leftPrice = document.getElementById('left-price');
-
         const rightName = document.getElementById('right-name');
         const rightImg = document.getElementById('right-img');
         const rightPrice = document.getElementById('right-price');
-
         const chanceText = document.getElementById('chance-text');
         const progressRing = document.getElementById('progress-ring');
         const balanceEl = document.getElementById('balance-amount');
         const btn = document.getElementById('btn-upgrade');
         const arrowContainer = document.getElementById('arrow-container');
 
-        // Обновление баланса
         function updateBalance() {
             balanceEl.innerText = currentBalance;
             localStorage.setItem('cs2_rofl_balance', currentBalance);
         }
         updateBalance();
 
-        // Пересчет шанса
         function calculateChance() {
             let chance = (currentLeftSkin.price / currentRightSkin.price) * 100;
             if (chance > 100) chance = 100;
             if (chance < 1) chance = 1;
             
             chanceText.innerText = chance.toFixed(2) + '%';
-            
-            // 879 - это 2 * PI * 140 (радиус круга)
             const circumference = 879;
             const offset = circumference - (chance / 100) * circumference;
             progressRing.style.strokeDashoffset = offset;
@@ -254,7 +252,6 @@
             else progressRing.style.stroke = '#f44336';
         }
 
-        // Отрисовка панелей
         function updateUI() {
             leftName.innerText = currentLeftSkin.name;
             leftImg.src = currentLeftSkin.img;
@@ -268,7 +265,6 @@
         }
         updateUI();
 
-        // Смена скинов
         document.getElementById('left-panel').addEventListener('click', () => {
             leftSkinIndex = (leftSkinIndex + 1) % skins.length;
             currentLeftSkin = skins[leftSkinIndex];
@@ -283,7 +279,6 @@
             updateUI();
         });
 
-        // Прокрутка
         btn.addEventListener('click', () => {
             if (currentBalance < currentLeftSkin.price) {
                 alert("Недостаточно монет для апгрейда!");
@@ -296,11 +291,7 @@
             btn.disabled = true;
             btn.innerText = "КРУТИМ...";
 
-            // Рандомный поворот стрелки (от 5 до 10 полных оборотов + случайный угол)
             const randomDeg = Math.floor(Math.random() * 360) + (360 * 5) + 360; 
-            
-            // Чтобы стрелка крутилась по часовой, анимация должна идти от текущего значения к новому.
-            // Так как мы всегда сбрасываем в 0 после конца, ставим фиксированное значение + рандом
             arrowContainer.style.transform = `rotate(${randomDeg}deg)`;
 
             setTimeout(() => {
@@ -317,7 +308,6 @@
 
                 updateBalance();
                 
-                // Сбрасываем стрелку в 0
                 arrowContainer.style.transition = 'none';
                 arrowContainer.style.transform = `rotate(0deg)`;
                 
