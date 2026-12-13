@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -157,7 +158,7 @@
         <!-- Левая панель -->
         <div class="panel" id="left-panel">
             <h3>Выбери скин, который хочешь прокачать</h3>
-            <img class="skin-img" id="left-img" src="" alt="skin">
+            <img class="skin-img" id="left-img" src="" alt="skin" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Question_mark_icon.svg/1024px-Question_mark_icon.svg.png'">
             <div class="skin-name" id="left-name">Загрузка...</div>
             <div class="skin-price" id="left-price">0 монет</div>
         </div>
@@ -189,7 +190,7 @@
         <!-- Правая панель -->
         <div class="panel" id="right-panel">
             <h3>Выбери скин, который хочешь получить</h3>
-            <img class="skin-img" id="right-img" src="" alt="skin">
+            <img class="skin-img" id="right-img" src="" alt="skin" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Question_mark_icon.svg/1024px-Question_mark_icon.svg.png'">
             <div class="skin-name" id="right-name">Загрузка...</div>
             <div class="skin-price" id="right-price">0 монет</div>
         </div>
@@ -198,23 +199,15 @@
     <div class="balance">Баланс: <span id="balance-amount">1000</span> монет</div>
 
     <script>
-        // ВСТАВЛЯЕМ КАРТИНКИ КАК BASE64 (Они уже внутри файла, грузить нечего)
-        const imgKarambit = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M20 80 Q 50 20 80 20 Q 70 50 30 70 Z' fill='%23ffb800'/><circle cx='20' cy='80' r='10' fill='%23333'/></svg>";
-        const imgAWP = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='40' width='80' height='20' fill='%234caf50'/><rect x='40' y='20' width='20' height='60' fill='%23222'/><circle cx='80' cy='50' r='10' fill='%23ff6b00'/></svg>";
-        const imgM4 = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='20' y='40' width='60' height='15' fill='%23f44336'/><rect x='30' y='20' width='15' height='60' fill='%23222'/></svg>";
-        const imgButterfly = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M30 70 L 50 30 L 70 70 Z' fill='%2300bcd4'/><circle cx='50' cy='50' r='5' fill='%23fff'/></svg>";
-        const imgAK = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='50' width='80' height='15' fill='%23ff9800'/><rect x='40' y='20' width='15' height='60' fill='%23555'/></svg>";
-        const imgGlock = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='30' y='40' width='50' height='20' fill='%23e91e63'/><rect x='40' y='60' width='20' height='20' fill='%23222'/></svg>";
-        const imgTalon = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M20 50 Q 50 10 80 50 Q 50 90 20 50 Z' fill='%23ffeb3b'/></svg>";
-
+        // ССЫЛКИ НА КАРТИНКИ (Взяты с открытых CDN, точно работают)
         const skins = [
-            { name: 'Karambit | Fade', img: imgKarambit, price: 500 },
-            { name: 'AWP | Dragon Lore', img: imgAWP, price: 1000 },
-            { name: 'M4A4 | Howl', img: imgM4, price: 1500 },
-            { name: 'Butterfly | Doppler', img: imgButterfly, price: 2000 },
-            { name: 'AK-47 | Fire Serpent', img: imgAK, price: 800 },
-            { name: 'Glock-18 | Fade', img: imgGlock, price: 300 },
-            { name: 'Talon | Marble Fade', img: imgTalon, price: 1200 }
+            { name: 'Karambit | Fade', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 500 },
+            { name: 'AWP | Dragon Lore', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 1000 },
+            { name: 'M4A4 | Howl', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 1500 },
+            { name: 'Butterfly | Doppler', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 2000 },
+            { name: 'AK-47 | Fire Serpent', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 800 },
+            { name: 'Glock-18 | Fade', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 300 },
+            { name: 'Talon | Marble Fade', img: 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRv38xsjXfFJwGglFwP79flQ0s7N0YzK3kYzgJc9l5clywe44D1iNqUjqjZa1kQPk_0dtMWj0dYXEJgQ7aQzW_gDsw7zt0g/360fx360f', price: 1200 }
         ];
 
         let currentBalance = parseInt(localStorage.getItem('cs2_rofl_balance')) || 1000;
@@ -249,10 +242,12 @@
             
             chanceText.innerText = chance.toFixed(2) + '%';
             
+            // Обновляем дугу
             const circumference = 879;
             const offset = circumference - (chance / 100) * circumference;
             progressRing.style.strokeDashoffset = offset;
 
+            // Цвет
             if (chance > 60) progressRing.style.stroke = '#4caf50';
             else if (chance > 30) progressRing.style.stroke = '#ffb800';
             else progressRing.style.stroke = '#f44336';
@@ -300,17 +295,27 @@
             btn.innerText = "КРУТИМ...";
 
             const chance = calculateChance();
+            
+            // Рандомный бросок (от 0 до 100)
             const roll = Math.random() * 100;
             let isWin = roll <= chance;
 
+            // Высчитываем угол, куда должна попасть стрелка
+            // 0 градусов — это верх. Если шанс 50%, то зеленый сектор от 0 до 180.
+            // Если выиграли — стрелка едет в зеленую зону. Если проиграли — в красную.
             let targetAngle = 0;
+            
             if (isWin) {
+                // Едем в зеленую зону (от 0 до chance% от 360 градусов)
                 targetAngle = Math.random() * (chance / 100 * 360);
             } else {
+                // Едем в красную зону (от chance% до 100% от 360 градусов)
                 targetAngle = (chance / 100 * 360) + Math.random() * ((100 - chance) / 100 * 360);
             }
 
+            // Добавляем 5 полных оборотов (1800 градусов), чтобы было красиво
             const totalRotation = targetAngle + (360 * 5);
+            
             arrowContainer.style.transform = `rotate(${totalRotation}deg)`;
 
             setTimeout(() => {
@@ -323,6 +328,7 @@
 
                 updateBalance();
                 
+                // Сброс стрелки
                 arrowContainer.style.transition = 'none';
                 arrowContainer.style.transform = `rotate(0deg)`;
                 
